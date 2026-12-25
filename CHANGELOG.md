@@ -6,6 +6,17 @@
 - Fix spurious errors when archives are read on several threads at once: unrar's error state (`ErrHandler`) is now per thread, so a failing archive on one thread no longer makes another thread's successful read report its error
 - Add `Archive.Source.reader(PositionalReader)` to read an archive through a caller-supplied positional reader (`RAROpenArchiveCallback` in the bundled unrar), e.g. a block cache over a network volume
 
+## v0.6.0 (2026-12-20)
+
+- Add `badPassword` and `largeDictionary` to `UnrarError`. These errors were reported as `unknown` before
+  - `badPassword` is only for RAR5 archives. A wrong password for RAR4 archives is still reported as `badData`
+- Add `isSolid` property to Archive
+- Update `unrar.h` to match unrar v7.30 (`RAR_DLL_VERSION` 11)
+
+## v0.5.5 (2026-12-15)
+
+- Update unrar to v7.30 (2026-12-11)
+
 ## v0.5.4 (2026-06-30)
 
 - Update unrar to v7.23 (2026-06-27)

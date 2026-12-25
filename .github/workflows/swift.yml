@@ -5,8 +5,20 @@ name: Swift
 on:
   push:
     branches: [ main, memory-archive ]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'Package.swift'
+      - 'Package.resolved'
+      - '.github/workflows/swift.yml'
   pull_request:
     branches: [ main, memory-archive ]
+    paths:
+      - 'Sources/**'
+      - 'Tests/**'
+      - 'Package.swift'
+      - 'Package.resolved'
+      - '.github/workflows/swift.yml'
   workflow_dispatch:
 
 jobs:
@@ -15,7 +27,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [macos-14, macos-15, macos-26, ubuntu-22.04, ubuntu-24.04]
+        os: [macos-15, macos-26, ubuntu-22.04, ubuntu-24.04]
 
     steps:
     - uses: actions/checkout@v7.0.1

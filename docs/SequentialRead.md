@@ -36,6 +36,6 @@ try archive.forEachEntry { entry in
 | `Sources/Unrar/ArchiveSequentialRead.swift`(新規) | `forEachEntry(_:)`、チャンクの閉包と最初のエラーを持つ `ChunkContext`、C のコールバック |
 | `Sources/Unrar/Archive.swift` | `withOpenArchive` を `private` から internal に(別ファイルの拡張から使うため) |
 | `Tests/UnrarTests/SequentialReadTests.swift`(新規) | `extract(_:)` との一致(ファイル・メモリ、暗号化はパスワード付き)、読み飛ばし、閉包・`body` からのエラー、CRC エラー、パスワード無し |
-| `Tests/UnrarTests/fixture/solid.rar`(新規) | `rar a -ma5 -s -m3` で作ったソリッド書庫(合成したテキスト 4 ファイル) |
+| `Tests/UnrarTests/fixture/solid-sequential.rar`(新規) | `rar a -ma5 -s -m3` で作ったソリッド書庫(合成したテキスト 4 ファイル) |
 
 既存の公開 API は変えていません。

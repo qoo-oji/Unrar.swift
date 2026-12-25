@@ -51,6 +51,7 @@ public struct Archive: Sendable {
     public let hasComment: Bool  // maximum comment size = 0x40000 (MAXCMTSIZE in rardefs.hpp)
     public let isHeaderEncrypted: Bool
     public let isFirstVolume: Bool
+    public let isSolid: Bool
 
     public init(path: String, password: String? = nil) throws {
         try self.init(fileURL: URL(fileURLWithPath: path), password: password)
@@ -76,18 +77,20 @@ public struct Archive: Sendable {
         flags.CmtBufW = nil
         flags.CmtBufSize = 0
 
-        let opened: (isVolume: Bool, hasComment: Bool, isHeaderEncrypted: Bool, isFirstVolume: Bool) = try Archive.withOpenArchive(source: source, password: password, flags: &flags) { _, flags in
+        let opened: (isVolume: Bool, hasComment: Bool, isHeaderEncrypted: Bool, isFirstVolume: Bool, isSolid: Bool) = try Archive.withOpenArchive(source: source, password: password, flags: &flags) { _, flags in
             (
                 flags.Flags & UInt32(ROADF_VOLUME) != 0,
                 flags.Flags & UInt32(ROADF_COMMENT) != 0,
                 flags.Flags & UInt32(ROADF_ENCHEADERS) != 0,
-                flags.Flags & UInt32(ROADF_FIRSTVOLUME) != 0
+                flags.Flags & UInt32(ROADF_FIRSTVOLUME) != 0,
+                flags.Flags & UInt32(ROADF_SOLID) != 0
             )
         }
         self.isVolume = opened.isVolume
         self.hasComment = opened.hasComment
         self.isHeaderEncrypted = opened.isHeaderEncrypted
         self.isFirstVolume = opened.isFirstVolume
+        self.isSolid = opened.isSolid
     }
 
     public func entries() throws -> [Entry] {

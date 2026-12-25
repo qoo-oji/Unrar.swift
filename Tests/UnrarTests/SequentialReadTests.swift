@@ -23,7 +23,7 @@ final class SequentialReadTests: XCTestCase {
     }
 
     func testMatchesExtractInArchiveOrder() throws {
-        for (name, password) in [("test", nil), ("multibyte", nil), ("blake2", nil), ("solid", nil), ("encrypted", "password")] as [(String, String?)]
+        for (name, password) in [("test", nil), ("multibyte", nil), ("blake2", nil), ("solid-sequential", nil), ("encrypted", "password")] as [(String, String?)]
         {
             let url = try fixture(name)
             for archive in [try Archive(fileURL: url, password: password), try Archive(data: Data(contentsOf: url), password: password)] {
@@ -38,13 +38,13 @@ final class SequentialReadTests: XCTestCase {
     }
 
     func testSolidArchiveHasSeveralEntries() throws {
-        let read = try readAll(try Archive(fileURL: try fixture("solid")))
+        let read = try readAll(try Archive(fileURL: try fixture("solid-sequential")))
         XCTAssertEqual(read.count, 4)
         XCTAssertTrue(read.allSatisfy { !$0.data.isEmpty })
     }
 
     func testSkippedEntriesAreNotDelivered() throws {
-        let archive = try Archive(fileURL: try fixture("solid"))
+        let archive = try Archive(fileURL: try fixture("solid-sequential"))
         var visited: [String] = []
         var delivered = Data()
         try archive.forEachEntry { entry in
@@ -60,7 +60,7 @@ final class SequentialReadTests: XCTestCase {
     private struct Stop: Error {}
 
     func testThrowingFromTheChunkClosureStopsTheWalk() throws {
-        let archive = try Archive(fileURL: try fixture("solid"))
+        let archive = try Archive(fileURL: try fixture("solid-sequential"))
         var visited = 0
         XCTAssertThrowsError(
             try archive.forEachEntry { _ in
@@ -74,7 +74,7 @@ final class SequentialReadTests: XCTestCase {
     }
 
     func testThrowingFromBodyStopsTheWalk() throws {
-        let archive = try Archive(fileURL: try fixture("solid"))
+        let archive = try Archive(fileURL: try fixture("solid-sequential"))
         XCTAssertThrowsError(try archive.forEachEntry { _ in throw Stop() }) { error in
             XCTAssertTrue(error is Stop)
         }
